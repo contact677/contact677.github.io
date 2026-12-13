@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Financial Command: connecting to QuickBooks</title><link rel="stylesheet" href="style.css"></head>
+<body><main style="text-align:center"><div class="bar"></div>
+<h1 id="t">Finishing the connection&hellip;</h1>
+<p class="sub" id="m">Financial Command on this computer is taking it from here.</p>
+<div id="fb" class="card" hidden style="text-align:left">
+<p>If Financial Command did not finish by itself, copy this whole address and paste it into the box in Financial Command's QuickBooks window:</p>
+<p><code id="u" style="word-break:break-all"></code></p>
+<p><button id="c" style="background:#C9A84C;border:0;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">Copy the address</button></p>
+</div>
+<footer>Financial Command, Lizotte Bookkeeping &amp; Advisory, LLC</footer>
+</main>
+<script>
+(function () {
+  // Intuit sends the answer here (code, state, realmId). It is passed on, unchanged, to Financial Command
+  // listening on this same computer, and nowhere else.
+  var q = window.location.search || "";
+  var u = document.getElementById("u"), fb = document.getElementById("fb");
+  u.textContent = window.location.href;
+  document.getElementById("c").onclick = function () {
+    if (navigator.clipboard) { navigator.clipboard.writeText(window.location.href); }
+    this.textContent = "Copied";
+  };
+  if (!/[?&](code|error)=/.test(q) || !/[?&]state=/.test(q)) {
+    document.getElementById("t").textContent = "Financial Command";
+    document.getElementById("m").textContent = "This page is only used while connecting Financial Command to QuickBooks.";
+    return;
+  }
+  fb.hidden = false;
+  window.location.assign("http://localhost:47823/callback" + q);   // Back returns here, with the address to copy
+})();
+</script></body></html>
