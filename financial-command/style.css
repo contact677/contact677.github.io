@@ -1,0 +1,7 @@
+body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;background:#1E2433;color:#fff;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+h1{color:#C9A84C;font-size:30px;margin:0 0 6px}h2{color:#C9A84C;font-size:18px;margin:30px 0 6px}
+p,li{color:#D5DAE3}.sub{color:#A8B2C1}a{color:#7FB2EA}code{background:#252D3D;padding:2px 6px;border-radius:6px}
+.card{background:#252D3D;border:1px solid #2E3A4E;border-radius:12px;padding:18px 22px;margin:22px 0}
+.bar{height:5px;background:linear-gradient(90deg,#B8913A,#C9A84C);border-radius:3px;margin-bottom:28px}
+footer{color:#7E889A;font-size:13px;margin-top:44px;border-top:1px solid #2E3A4E;padding-top:14px}
