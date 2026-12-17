@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ledger Lens - finishing your QuickBooks connection</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f1b2d; color: #f4efe4;
+         display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  main { max-width: 520px; padding: 32px; text-align: center; }
+  h1 { font-size: 22px; } p { line-height: 1.5; color: #d9d2c3; } a { color: #f1c75b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Finishing your QuickBooks connection…</h1>
+  <p id="msg">Handing the connection to Ledger Lens on this computer.</p>
+</main>
+<script>
+  // Intuit sends the one-time authorization code here (an https page, as Intuit requires).
+  // This page stores nothing and sends nothing anywhere else: it only passes the code to the
+  // Ledger Lens service running on the computer that started the connection. The code is useless
+  // without the firm's private Intuit key, which never leaves that computer.
+  (function () {
+    var q = window.location.search || "";
+    if (q.indexOf("code=") === -1 && q.indexOf("error=") === -1) {
+      document.getElementById("msg").textContent =
+        "This page is only used while connecting a QuickBooks company to Ledger Lens. You can close it.";
+      return;
+    }
+    window.location.replace("http://localhost:8000/oauth/intuit/callback" + q);
+    setTimeout(function () {
+      document.getElementById("msg").innerHTML =
+        "If nothing happened, Ledger Lens is not running on this computer. Start it, then connect the company again from Ledger Lens &rarr; Admin.";
+    }, 6000);
+  })();
+</script>
+</body>
+</html>
