@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-UEFRRbJ4tGN0QWy0a7ugg5519u6tuh/nU+if3N4wBtA='; script-src 'sha256-eOCaXjyFTAfJiRmPTCUam5jNNtXcciWLcVMWGsI+KQU='; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickBooks sign-in</title>
+<style>body{margin:0;background:#f3f6f8;color:#14212e;font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:#0a2230;color:#fff;padding:18px 16px;border-bottom:3px solid #1fa7a0}
+header b{display:block;font-size:19px}header span{font-size:13px;opacity:.85}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:23px;margin:22px 0 8px}h2{font-size:17px;margin:24px 0 6px}p,li{margin:8px 0}
+.box{background:#fff;border:1px solid #cdd7de;border-radius:8px;padding:14px 18px;margin:16px 0}
+.btn{display:inline-block;background:#0f7c77;color:#fff;text-decoration:none;border-radius:6px;padding:12px 20px;font-weight:bold}
+.muted{color:#54636f;font-size:14px}.hide{display:none}
+footer{margin-top:34px;font-size:13px;color:#54636f}footer a{color:#0a4b60}</style>
+</head>
+<body>
+<header><b>Lizotte AP Studio</b><span>Lizotte Bookkeeping &amp; Advisory, LLC</span></header>
+<main>
+<h1>QuickBooks sign-in</h1>
+<div id="yes" class="box hide">
+  <p><b>Sending you back to Lizotte AP Studio.</b></p>
+  <p>If this page does not change by itself, click the button. Lizotte AP Studio must be open on this computer.</p>
+  <p><a id="go" class="btn" href="#">Finish the sign-in</a></p>
+  <p class="muted">The code Intuit sent works once, for a few minutes, and only in the copy of the app that asked for it. This page hands it to the app on this computer and sends it nowhere else.</p>
+</div>
+<div id="bad" class="box hide">
+  <p><b>There is no sign-in on this page.</b></p>
+  <p>To connect a QuickBooks company, open Lizotte AP Studio on your computer and start from the client list.</p>
+</div>
+<noscript><div class="box"><p>This page needs JavaScript turned on to finish the sign-in.</p></div></noscript>
+<footer>&copy; 2026 Lizotte Bookkeeping &amp; Advisory, LLC. QuickBooks is a trademark of Intuit Inc. <a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="eula.html">End user license agreement</a></footer>
+</main>
+<script>(function () {
+  "use strict";
+  var q = new URLSearchParams(window.location.search);
+  try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+  function pick(k) { var v = q.get(k); return v == null ? "" : String(v); }
+  function show(id) { document.getElementById(id).classList.remove("hide"); }
+  var code = pick("code"), state = pick("state"), realm = pick("realmId"), err = pick("error");
+  var safe = /^[A-Za-z0-9._~-]{1,512}$/;
+  var ok = safe.test(state) && (err ? safe.test(err) : (safe.test(code) && /^[0-9]{1,40}$/.test(realm)));
+  if (!ok) { show("bad"); return; }
+  var parts = err ? ["error=" + err, "state=" + state] : ["code=" + code, "state=" + state, "realmId=" + realm];
+  var link = "http://localhost:8765/callback?" + parts.join("&");
+  document.getElementById("go").href = link;
+  show("yes");
+  window.location.replace(link);
+})();</script>
+</body>
+</html>
